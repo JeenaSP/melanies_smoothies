@@ -19,11 +19,8 @@ st.write(' Name on the smoothie will be :', name_on_order)
 cnx = st.connection("snowflake")
 from snowflake.snowpark.functions import col
 session = cnx.session()
-my_dataframe = session.table("smoothies.public.fruit_options").select(col('fruit_name'))
-#my_dataframe = session.table("smoothies.public.orders") \
- #   .filter(col("ORDER_FILLED") == 0) \
-  #  .collect()
-
+my_dataframe = session.table("smoothies.public.fruit_options").select(col('fruit_name'),col('search_on'))
+st.stop()
 
     
 #st.dataframe(data=my_dataframe, use_container_width=True)
