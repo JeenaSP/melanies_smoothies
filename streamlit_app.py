@@ -2,6 +2,7 @@
 import streamlit as st
 import os
 import requests
+import pandas as pd
 
 # Write directly to the app
 st.title(f" :cup_with_straw: Customize your smoothie :cup_with_straw: ")
@@ -20,6 +21,9 @@ cnx = st.connection("snowflake")
 from snowflake.snowpark.functions import col
 session = cnx.session()
 my_dataframe = session.table("smoothies.public.fruit_options").select(col('fruit_name'),col('search_on'))
+
+pd_df = my_datafram.to_pandas()
+st.dataframe(pd_df)
 st.stop()
 
     
