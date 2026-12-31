@@ -31,8 +31,8 @@ my_dataframe = session.table("smoothies.public.fruit_options").select(col('fruit
 ingredients_List = st.multiselect('Select the fruits..',my_dataframe, max_selections=5 )
 if ingredients_List:
     ingredients_string =''
-    for x in ingredients_List:
-        ingredients_string += x + ' '
+    for fruit_chosen in ingredients_List:
+        ingredients_string += fruit_chosen + ' '
 
 
     my_insert_stmt = """ insert into smoothies.public.orders(ingredients,name_on_order)  values ('""" + ingredients_string + """' , '"""+ name_on_order + """')"""   
@@ -46,6 +46,6 @@ if ingredients_List:
 
 import requests
 
-smoothiefroot_response = requests.get("https://my.smoothiefroot.com/api/fruit/" + fruit_chosen)
+smoothiefroot_response = requests.get("https://my.smoothiefroot.com/api/fruit/watermelon")
 st.dataframe(data=smoothiefroot_response.json(), use_container_width=True)
 
