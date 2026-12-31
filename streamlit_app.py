@@ -46,6 +46,7 @@ if ingredients_List:
 
 import requests
 
-smoothiefroot_response = requests.get("https://my.smoothiefroot.com/api/fruit/watermelon")
-st.dataframe(data=smoothiefroot_response.json(), use_container_width=True)
+smoothiefroot_response = requests.get("https://my.smoothiefroot.com/api/fruit/watermelon"   )
+st.text(smoothiefroot_response.json())
+#st.dataframe(data=smoothiefroot_response.json(), use_container_width=True)
 
