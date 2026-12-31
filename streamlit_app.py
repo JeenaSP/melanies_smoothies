@@ -16,7 +16,7 @@ st.write(
 name_on_order = st.text_input('Name on the smoothie :')
 st.write(' Name on the smoothie will be :', name_on_order)
 
-cnx = st.connections("snowflake")
+cnx = st.connection("snowflake")
 from snowflake.snowpark.functions import col
 session = cnx.session()
 my_dataframe = session.table("smoothies.public.fruit_options").select(col('fruit_name'))
